@@ -4,6 +4,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const hamburger = document.getElementById('hamburger-menu');
     const mobileMenu = document.getElementById('mobile-menu');
 
+    if (!hamburger) return; // menüsü olmayan sayfa (kvkk.html)
     hamburger.addEventListener('click', function () {
         mobileMenu.classList.toggle('show');
     });
@@ -101,10 +102,10 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 // ===== ÇEREZ ONAYI + GOOGLE ANALYTICS =====
-// Kural: "Kabul Et" denmeden Google'a hiçbir istek gitmez. Tercih alttaki "Çerez tercihi" linkinden değiştirilebilir.
+// Kural: "Kabul Et" denmeden Google Analytics yüklenmez. Tercih alttaki "Çerez tercihi" linkinden değiştirilebilir.
 (function () {
     const GA_ID = 'G-FJ22DLLK6B';
-    const KEY = 'cerez_onay';
+    const KEY = 'cerez_onay_v2';
     let loaded = false;
 
     function getChoice() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
@@ -161,7 +162,7 @@ document.addEventListener("DOMContentLoaded", function () {
         b.setAttribute('role', 'dialog');
         b.setAttribute('aria-label', 'Çerez tercihi');
         b.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;max-width:560px;margin:0 auto;z-index:9999;background:#fff;color:#2c3e50;border-radius:10px;box-shadow:0 6px 30px rgba(0,0,0,.25);padding:18px 20px;font-family:Lato,sans-serif;font-size:16px;line-height:1.5';
-        b.innerHTML = '<p style="margin:0 0 14px">Ziyaretleri ölçmek için Google Analytics çerezi kullanmak istiyoruz.</p><div style="display:flex;gap:10px"></div>';
+        b.innerHTML = '<p style="margin:0 0 14px">Ziyaretleri ölçmek için Google Analytics çerezi kullanmak istiyoruz. Kabul ederseniz ziyaret verileriniz yurt dışındaki Google sunucularına aktarılır. <a href="/kvkk.html" style="color:#3b0747;font-weight:700">Aydınlatma metni</a></p><div style="display:flex;gap:10px"></div>';
         [['Reddet', 'red'], ['Kabul Et', 'kabul']].forEach(function (x) {
             const btn = document.createElement('button');
             btn.type = 'button';
