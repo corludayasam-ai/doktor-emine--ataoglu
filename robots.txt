@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.dremineataoglu.com/sitemap.xml
+Sitemap: https://dremineataoglu.com/sitemap.xml
